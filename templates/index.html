@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff7f7">
+  <meta name="description" content="Organize JPG images into a neat ZIP folder with a simple file automation tool.">
+  <title>FileFlow — JPG File Organizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="FileFlow home">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h6l1.7 2H20v8.8A1.7 1.7 0 0 1 18.3 20H5.7A1.7 1.7 0 0 1 4 18.3z"/><path d="M4 8V5.7A1.7 1.7 0 0 1 5.7 4h4.1l1.8 2H18"/><path d="m8 14 2.3-2.3 2.1 2.1 1.7-1.7L17 15"/></svg></span>
+        <span class="brand-name">file<span>flow</span></span>
+      </a>
+      <div class="top-pill"><span class="status-dot"></span> FILE AUTOMATION</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span></span> SIMPLE FILE ORGANIZATION</div>
+        <h1>Less clutter.<br><span>More organized.</span></h1>
+        <p class="hero-copy">Move your JPG images into one tidy folder in a few clicks. No manual sorting, no repetitive work.</p>
+      </section>
+
+      <section class="workspace" aria-label="JPG organizer">
+        <div class="workspace-head">
+          <div class="section-label"><span class="spark-icon">✦</span><div><strong>JPG ORGANIZER</strong><small>Choose files and prepare your organized folder</small></div></div>
+          <div class="secure-note"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v4.7c0 3.5-2.4 6-6 7.8-3.6-1.8-6-4.3-6-7.8V5z"/><path d="m7.2 9.7 1.8 1.8 3.8-4"/></svg> Files handled for this session</div>
+        </div>
+        <div class="workspace-grid">
+          <div class="upload-panel">
+            <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose JPG files or drop files here">
+              <input id="fileInput" type="file" accept=".jpg,image/jpeg" multiple hidden>
+              <div class="upload-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 31V7m0 0-9 9m9-9 9 9"/><path d="M9 27v11a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V27"/></svg></div>
+              <h2>Drop your JPG files here</h2>
+              <p>or <button id="browseButton" class="text-button" type="button">browse files</button> from your computer</p>
+              <div class="format-chip"><span>JPG</span> IMAGE FILES ONLY <i>•</i> UP TO 100 MB PER BATCH</div>
+            </div>
+            <div class="destination-box">
+              <div class="destination-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.8 2H20v8.7a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M3.5 8V5.8A1.8 1.8 0 0 1 5.3 4h4.2l1.8 2H18"/></svg></div>
+              <div class="destination-text"><span>DESTINATION FOLDER</span><strong>organized_jpg/</strong><small>Your ZIP will contain this folder and your selected images.</small></div>
+              <span class="destination-tag">AUTO CREATED</span>
+            </div>
+            <div class="privacy-note"><span>i</span><p>Your original files are never modified. This browser tool packages selected JPGs into a ZIP download; it does not move or delete files on your device.</p></div>
+          </div>
+
+          <aside class="summary-panel">
+            <div class="summary-heading"><div><span class="panel-kicker">YOUR SELECTION</span><h3>File summary</h3></div><span class="count-badge" id="countBadge">0 FILES</span></div>
+            <div class="summary-stats"><div><span>SELECTED FILES</span><strong id="fileCount">0</strong></div><div><span>TOTAL SIZE</span><strong id="totalSize">0 KB</strong></div></div>
+            <div class="file-list" id="fileList"><div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5v5h5M8 13h8M8 16.5h6"/></svg></div><strong>No files added yet</strong><span>Your selected JPG files will appear here.</span></div></div>
+            <div class="action-area"><button id="organizeButton" class="primary-button" type="button" disabled><span>Organize &amp; Download ZIP</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg></button><button id="clearButton" class="clear-button" type="button" disabled>Clear selection</button></div>
+            <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="steps-section">
+        <div class="steps-title"><span>01 / 02 / 03</span><h2>Organizing, made simple.</h2></div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><div class="step-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><circle cx="9" cy="10" r="2"/><path d="m5 17 5-4 3 2 2-2 4 4"/></svg></div><h3>Select your images</h3><p>Choose JPG files or drop them into the upload area.</p></article>
+          <article class="step-card"><span class="step-number">02</span><div class="step-icon"><svg viewBox="0 0 24 24"><path d="M4 7h6l2 2h8v10H4z"/><path d="M12 5v8m-3-3 3 3 3-3"/></svg></div><h3>Prepare the folder</h3><p>Your images are placed inside an organized destination folder.</p></article>
+          <article class="step-card"><span class="step-number">03</span><div class="step-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>Download your ZIP</h3><p>Save the organized folder to your computer in one click.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><div class="footer-line"></div><p>Simple tools for everyday file organization.</p><div class="credit">Developed by <a href="https://www.linkedin.com/in/saratbanik/" target="_blank" rel="noopener noreferrer">SARAT BANIK</a></div></footer>
+  </div>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
