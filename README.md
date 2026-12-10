@@ -20,7 +20,6 @@ The application runs locally or on a Python-compatible hosting platform. It does
 - Automatically resolve duplicate filenames to avoid overwrites.
 - Download the organized ZIP with one click.
 - 100 MB maximum upload batch size.
-- Footer attribution linking SARAT BANIK to LinkedIn.
 
 ## Application Overview
 
